@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midnight Café - Home</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-brown: #6f4e37;
+            --secondary-brown: #8b6b4c;
+            --accent-gold: #d4af37;
+            --light-cream: #f8f5f0;
+            --dark-choco: #3a2618;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-cream);
+            color: var(--dark-choco);
+        }
+        
+        h1, h2, h3, h4, h5, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--dark-choco) 0%, var(--primary-brown) 100%) !important;
+            box-shadow: 0 4px 12px rgba(58, 38, 24, 0.1);
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-gold) !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Carousel */
+        .carousel-item {
+            height: 85vh;
+            min-height: 500px;
+        }
+        
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+            filter: brightness(0.7);
+        }
+        
+        .carousel-caption {
+            background: rgba(58, 38, 24, 0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            padding: 2rem;
+            bottom: 20%;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .carousel-caption h5 {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+        
+        .carousel-caption p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        /* Popular Sets Section */
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+            color: var(--primary-brown);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent-gold);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background: white;
+            box-shadow: 0 5px 15px rgba(111, 78, 55, 0.1);
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(111, 78, 55, 0.2);
+        }
+        
+        .card-img-top {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .card:hover .card-img-top {
+            transform: scale(1.05);
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .card-title {
+            color: var(--primary-brown);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+        
+        .card-text {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* About Us Section */
+        #aboutus-section {
+            background: linear-gradient(135deg, #fff 0%, var(--light-cream) 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 4rem auto;
+            box-shadow: 0 10px 30px rgba(111, 78, 55, 0.1);
+        }
+        
+        #aboutus-section h2 {
+            color: var(--primary-brown);
+        }
+        
+        #aboutus-section .card-body {
+            padding: 2rem;
+        }
+        
+        #aboutus-section .card-title {
+            font-size: 2rem;
+            color: var(--dark-choco);
+            margin-bottom: 1.5rem;
+        }
+        
+        #aboutus-section .card-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        #aboutus-section img {
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            object-fit: cover;
+            height: 100%;
+            min-height: 400px;
+        }
+        
+        /* Review Section */
+        #reviewCarousel .card {
+            height: 240px;
+            border: 1px solid rgba(111, 78, 55, 0.1);
+        }
+        
+        #reviewCarousel .card:hover {
+            border-color: var(--accent-gold);
+        }
+        
+        #reviewCarousel img {
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--accent-gold);
+            object-fit: cover;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-choco) 0%, #2a1a12 100%);
+            margin-top: 4rem;
+            padding-top: 3rem !important;
+        }
+        
+        .footer-section h5 {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .footer-section h5:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-gold);
+        }
+        
+        .hover-item {
+            transition: all 0.3s ease;
+            padding: 5px 0;
+        }
+        
+        .hover-item:hover {
+            color: var(--accent-gold) !important;
+            transform: translateX(5px);
+        }
+        
+        .social-links .btn {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links .btn:hover {
+            background: var(--accent-gold) !important;
+            border-color: var(--accent-gold) !important;
+            transform: translateY(-3px);
+        }
+        
+        /* Custom Button */
+        .btn-custom {
+            background: var(--primary-brown);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-custom:hover {
+            background: var(--secondary-brown);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(111, 78, 55, 0.3);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .carousel-item {
+                height: 60vh;
+            }
+            
+            .carousel-caption {
+                padding: 1rem;
+                bottom: 10%;
+            }
+            
+            .carousel-caption h5 {
+                font-size: 1.5rem;
+            }
+            
+            .carousel-caption p {
+                font-size: 1rem;
+            }
+            
+            #reviewCarousel .d-flex {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            #reviewCarousel .card {
+                width: 90% !important;
+                margin-bottom: 1rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-moon-stars-fill me-2"></i>Midnight Café
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="bi bi-house-door me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html"><i class="bi bi-menu-button-wide me-1"></i> Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cartPage.html" id="orderCountBtn">
+                            <i class="bi bi-cart3 me-1"></i> Order
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <div class="container-fluid p-0 mt-5">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2078&q=80" class="d-block w-100" alt="Coffee">
+                    <div class="carousel-caption fade-in-up">
+                        <h5><i class="bi bi-cup-hot-fill me-2"></i>Magical Brews Await</h5>
+                        <p class="lead">A dark, magical substance that turns "Leave me alone" into "Good Morning Honey!" Discover our artisan blends crafted with passion and precision.</p>
+                        <a href="menu.html" class="btn btn-custom mt-3">Explore Menu</a>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80" class="d-block w-100" alt="Coffee Date">
+                    <div class="carousel-caption fade-in-up">
+                        <h5><i class="bi bi-heart-fill me-2"></i>Perfect Date Spot</h5>
+                        <p class="lead">Want to ask your crush out on a date? Coffee dates are always the best! Create beautiful memories in our cozy atmosphere.</p>
+                        <a href="menu.html" class="btn btn-custom mt-3">Special Offers</a>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" class="d-block w-100" alt="Coffee Heals">
+                    <div class="carousel-caption fade-in-up">
+                        <h5><i class="bi bi-heart-pulse-fill me-2"></i>Comfort in Every Cup</h5>
+                        <p class="lead">Remember, when life hurts, coffee heals. Our carefully curated blends offer solace and comfort for every mood and moment.</p>
+                        <a href="menu.html" class="btn btn-custom mt-3">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Popular Sets -->
+    <div class="container py-5">
+        <h2 class="section-title text-center">Popular Sets</h2>
+        <p class="text-center text-muted mb-5">Curated experiences for every special occasion</p>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1089&q=80" class="card-img-top" alt="Anniversary Set">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="card-title">Anniversary SET</h5>
+                            <span class="badge bg-warning text-dark">Special</span>
+                        </div>
+                        <p class="card-text">Celebrate your relationship in style. Recall all the beautiful memories in your special day with every bite and sip.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <span class="text-brown fw-bold">$45.99</span>
+                            <a href="menu.html" class="btn btn-sm btn-custom">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80" class="card-img-top" alt="First Date Set">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="card-title">First Date SET</h5>
+                            <span class="badge bg-success">Popular</span>
+                        </div>
+                        <p class="card-text">Perfect ice-breaker! Getting to know each other while enjoying premium coffee and delicate pastries sets the right tone.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <span class="text-brown fw-bold">$32.99</span>
+                            <a href="menu.html" class="btn btn-sm btn-custom">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80" class="card-img-top" alt="Double Birthday">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="card-title">Double Birthday Cake</h5>
+                            <span class="badge bg-info">New</span>
+                        </div>
+                        <p class="card-text">Share the joy! Celebrating the same birthday with your friend? This set doubles the fun and halves the cost.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <span class="text-brown fw-bold">$54.99</span>
+                            <a href="menu.html" class="btn btn-sm btn-custom">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card">
+                  <img src="https://i.pinimg.com/736x/97/d2/c3/97d2c3b060e9b1d29d617ca6630b5da1.jpg" alt="">  
+                  <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="card-title">Buffet Bread</h5>
+                            <span class="badge bg-primary">Best Seller</span>
+                        </div>
+                        <p class="card-text">Can't decide what to eat? This sampler set brings you everything delicious in one beautifully arranged box.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <span class="text-brown fw-bold">$38.99</span>
+                            <a href="menu.html" class="btn btn-sm btn-custom">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card">
+                  <img src="https://i.pinimg.com/1200x/02/6d/c4/026dc442745002277bac1e63f85126d1.jpg" alt="">  
+                  <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="card-title">Solo Indulgence</h5>
+                            <span class="badge bg-secondary">For One</span>
+                        </div>
+                        <p class="card-text">Me time, elevated. Enjoy premium treats by yourself without judgment. "We serve coffee, we don't judge."</p>
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <span class="text-brown fw-bold">$24.99</span>
+                            <a href="menu.html" class="btn btn-sm btn-custom">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card">
+                  <img src="https://i.pinimg.com/1200x/08/9c/f1/089cf19a12ecd711914249dc48aa5a5d.jpg" alt="">  
+                  <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="card-title">Study Buddy</h5>
+                            <span class="badge bg-dark">Student</span>
+                        </div>
+                        <p class="card-text">Fuel your study sessions with caffeine and carbs. The perfect companion for late-night productivity.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <span class="text-brown fw-bold">$28.99</span>
+                            <a href="menu.html" class="btn btn-sm btn-custom">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Us -->
+    <div class="container" id="aboutus-section">
+        <h2 class="section-title text-center">About Us</h2>
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="card-body">
+                    <h3 class="card-title">Midnight Café</h3>
+                    <p class="card-text">
+                        Welcome to our coffee world, where every day starts with the aroma of freshly ground beans and ends with us asking, "Did we drink too much espresso again?" 
+                        
+                        <br><br>Our baristas are trained professionals: we can steam milk, crush ice, and perfectly judge you based on your coffee order (just kidding… maybe). Whether you want something sweet, strong, or something that tastes like you're trying to fix your whole life in one cup, we've got it.
+                        
+                        <br><br>Behind the counter, we laugh, we spill milk, we try latte art that sometimes looks like a leaf… and sometimes looks like an accident. But no matter what, every cup we make is brewed with love, caffeine, and mild chaos.
+                        
+                        <br><br>Thanks for being here—without you, we'd just be a bunch of sleepy baristas talking to an espresso machine!
+                    </p>
+                    <div class="mt-4">
+                        <a href="#" class="btn btn-custom me-3"><i class="bi bi-clock-history me-2"></i>Our Story</a>
+                        <a href="#" class="btn btn-outline-brown"><i class="bi bi-people-fill me-2"></i>Meet Our Team</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2047&q=80" class="img-fluid rounded-2 shadow" alt="Our Café">
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="container py-5">
+        <h2 class="section-title text-center">Customer Reviews</h2>
+        <p class="text-center text-muted mb-5">What our customers are saying</p>
+        
+        <div id="reviewCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="row justify-content-center g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body d-flex flex-column">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <img src="https://randomuser.me/api/portraits/women/32.jpg" class="rounded-circle me-3" width="60" height="60" alt="Sarah">
+                                        <div>
+                                            <h6 class="mb-1">Sarah Johnson</h6>
+                                            <div class="text-warning">
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-half"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="card-text flex-grow-1">"Ordered one cup… ended up staying for three. The baristas are too good at their job. Send help.🥹"</p>
+                                    <small class="text-muted mt-auto"><i class="bi bi-clock me-1"></i> 3 hours ago</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body d-flex flex-column">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <img src="https://randomuser.me/api/portraits/men/54.jpg" class="rounded-circle me-3" width="60" height="60" alt="Mike">
+                                        <div>
+                                            <h6 class="mb-1">Michael Chen</h6>
+                                            <div class="text-warning">
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="card-text flex-grow-1">"The coffee hugged me better than my ex ever did. Highly recommend.😆 Perfect study spot too!"</p>
+                                    <small class="text-muted mt-auto"><i class="bi bi-clock me-1"></i> 1 day ago</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body d-flex flex-column">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <img src="https://randomuser.me/api/portraits/women/67.jpg" class="rounded-circle me-3" width="60" height="60" alt="Emma">
+                                        <div>
+                                            <h6 class="mb-1">Emma Rodriguez</h6>
+                                            <div class="text-warning">
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star-fill"></i>
+                                                <i class="bi bi-star"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="card-text flex-grow-1">"Great coffee, friendly baristas, and latte art that may or may not be a leaf — but tastes amazing either way!😸"</p>
+                                    <small class="text-muted mt-auto"><i class="bi bi-clock me-1"></i> 2 days ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark pb-4 text-light">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Contact Column -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-section">
+                        <h5 class="text-warning mb-4">
+                            <i class="bi bi-geo-alt-fill me-2"></i>Contact Us
+                        </h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <i class="bi bi-envelope-fill text-warning me-2"></i>
+                                <a href="mailto:midnightCafe@gmail.com" class="text-light text-decoration-none">
+                                    midnightCafe@gmail.com
+                                </a>
+                            </li>
+                            <li class="mb-3">
+                                <i class="bi bi-telephone-fill text-warning me-2"></i>
+                                <a href="tel:+1122445545" class="text-light text-decoration-none">
+                                    +1 122 445 545
+                                </a>
+                            </li>
+                            <li class="mb-3">
+                                <i class="bi bi-geo-fill text-warning me-2"></i>
+                                Phnom Penh, Cambodia
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-section">
+                        <h5 class="text-warning mb-4">
+                            <i class="bi bi-cup-hot-fill me-2"></i>Quick Links
+                        </h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <a href="#" class="text-light text-decoration-none hover-item">
+                                    <i class="bi bi-caret-right-fill text-warning me-2"></i>
+                                    Home
+                                </a>
+                            </li>
+                            <li class="mb-3">
+                                <a href="menu.html" class="text-light text-decoration-none hover-item">
+                                    <i class="bi bi-caret-right-fill text-warning me-2"></i>
+                                    Menu
+                                </a>
+                            </li>
+                            <li class="mb-3">
+                                <a href="cartPage.html" class="text-light text-decoration-none hover-item">
+                                    <i class="bi bi-caret-right-fill text-warning me-2"></i>
+                                    Order Online
+                                </a>
+                            </li>
+                            <li class="mb-3">
+                                <a href="#" class="text-light text-decoration-none hover-item">
+                                    <i class="bi bi-caret-right-fill text-warning me-2"></i>
+                                    Catering Services
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Social Media -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-section">
+                        <h5 class="text-warning mb-4">
+                            <i class="bi bi-people-fill me-2"></i>Follow Us
+                        </h5>
+                        <div class="social-links mb-4">
+                            <a href="#" class="btn btn-outline-warning rounded-circle me-2">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="#" class="btn btn-outline-warning rounded-circle me-2">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                            <a href="#" class="btn btn-outline-warning rounded-circle me-2">
+                                <i class="bi bi-tiktok"></i>
+                            </a>
+                            <a href="#" class="btn btn-outline-warning rounded-circle">
+                                <i class="bi bi-twitter"></i>
+                            </a>
+                        </div>
+                        <p class="text-muted small mb-4">
+                            Stay updated with our latest offers, events, and coffee tips!
+                        </p>
+                        
+                        <h6 class="text-light mb-3">Newsletter</h6>
+                        <div class="input-group">
+                            <input type="email" class="form-control bg-dark border-warning text-light" 
+                                   placeholder="Your email">
+                            <button class="btn btn-warning" type="button">
+                                <i class="bi bi-envelope-arrow-up"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Opening Hours -->
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-section">
+                        <h5 class="text-warning mb-4">
+                            <i class="bi bi-clock-fill me-2"></i>Hours
+                        </h5>
+                        <ul class="list-unstyled small">
+                            <li class="mb-2">
+                                <span class="text-warning">Mon-Fri:</span><br>7:00 AM - 11:00 PM
+                            </li>
+                            <li class="mb-2">
+                                <span class="text-warning">Saturday:</span><br>8:00 AM - 12:00 AM
+                            </li>
+                            <li class="mb-2">
+                                <span class="text-warning">Sunday:</span><br>8:00 AM - 10:00 PM
+                            </li>
+                            <li class="mt-3">
+                                <span class="text-warning">24/7 Online Orders Available!</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+    <!-- Footer content here... -->
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Add this script to initialize the carousel -->
+    <script>
+        // Initialize carousels when the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hero Carousel initialization
+            const heroCarousel = document.getElementById('heroCarousel');
+            if (heroCarousel) {
+                const carousel = new bootstrap.Carousel(heroCarousel, {
+                    interval: 5000, // Change slide every 5 seconds
+                    wrap: true,
+                    pause: 'hover'
+                });
+            }
+            
+            // Review Carousel initialization if you want it to auto-slide too
+            const reviewCarousel = document.getElementById('reviewCarousel');
+            if (reviewCarousel) {
+                const reviewCarouselInstance = new bootstrap.Carousel(reviewCarousel, {
+                    interval: 4000,
+                    wrap: true
+                });
+            }
+        });
+    </script>
+</body>
+</html>
